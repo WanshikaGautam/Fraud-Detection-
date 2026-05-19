@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  fastapi-backend:
+    build: 
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: fraud_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+    networks:
+      - fraud_net
+
+  streamlit-dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    container_name: fraud_dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+    environment:
+      - API_URL=http://fastapi-backend:8000/predict
+    depends_on:
+      - fastapi-backend
+    networks:
+      - fraud_net
+
+networks:
+  fraud_net:
+    driver: bridge

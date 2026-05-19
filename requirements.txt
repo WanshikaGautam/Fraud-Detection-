@@ -1,0 +1,16 @@
+pandas
+numpy
+scikit-learn
+imbalanced-learn
+joblib
+fastapi
+uvicorn
+pydantic
+streamlit
+SQLAlchemy
+psycopg2-binary
+requests
+matplotlib
+seaborn
+Faker
+plotly
